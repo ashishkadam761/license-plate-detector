@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<title>AI License Plate Detection</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚗 AI License Plate Detection</h1>
+
+<p class="subtitle">Upload a vehicle image and detect its license plate instantly</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+<label class="upload-box">
+
+<input type="file" name="image" required>
+
+<span>Click to upload vehicle image</span>
+
+</label>
+
+<button type="submit">Detect Plate</button>
+
+</form>
+
+{% if image %}
+
+<div class="result">
+
+<img src="{{ url_for('static', filename='uploads/' + image) }}">
+
+<h2>Detected Plate:</h2>
+
+<p class="plate">{{ plate }}</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
